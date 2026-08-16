@@ -1,5 +1,5 @@
 {
-  "name": "brain-protector",
+  "name": "anti-shorts",
   "version": "1.0.0",
   "description": "A Chrome extension that intercepts YouTube Shorts and answers with the Bhagavad Gita instead.",
   "private": true,
@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node scripts/test-matcher.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "zip": "cd extension && zip -r ../brain-protector.zip . -x '.*'"
+    "zip": "cd extension && zip -r ../anti-shorts.zip . -x '.*'"
   },
   "keywords": ["chrome-extension", "youtube-shorts", "focus", "digital-wellbeing", "bhagavad-gita"]
 }
