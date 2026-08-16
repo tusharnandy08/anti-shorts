@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Not this.</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="lamp" aria-hidden="true"></div>
+
+    <p class="eyebrow">Bhagavad Gītā <span id="ref"></span></p>
+
+    <pre class="sa" id="sa" lang="sa"></pre>
+    <pre class="tr" id="tr"></pre>
+
+    <p class="en" id="en"></p>
+    <p class="note" id="note"></p>
+
+    <div class="acts">
+      <button id="leave" class="primary">Close this tab</button>
+      <button id="home" class="ghost">Go to something I chose</button>
+    </div>
+
+    <section id="gauntlet" class="gauntlet" hidden>
+      <p class="breathe" id="breathe"></p>
+      <div id="typing" hidden>
+        <label for="input">If you still want it, transcribe the verse. Exactly.</label>
+        <p class="target" id="target"></p>
+        <textarea id="input" rows="2" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row">
+          <button id="unlock" class="ghost" disabled>Unlock <span id="mins"></span></button>
+          <span class="hint" id="hint"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="stats">
+      <span><b id="total">0</b> refused</span>
+      <span><b id="todayN">0</b> today</span>
+      <span><b id="streak">0</b>-day streak</span>
+      <a href="options.html" target="_blank">settings</a>
+    </footer>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

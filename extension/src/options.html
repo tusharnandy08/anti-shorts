@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Brain Protector</title>
+  <link rel="stylesheet" href="blocked.css">
+  <style>
+    body { align-items: flex-start; padding: 32px 24px; }
+    .wrap { width: min(520px, 100%); }
+    h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
+    .sub { margin: 0 0 28px; color: var(--faint); font-size: 13px; }
+    .field { padding: 14px 0; border-top: 1px solid var(--line); }
+    .field:first-of-type { border-top: none; }
+    .field label.title { display: block; font-size: 15px; margin-bottom: 4px; }
+    .field .desc { color: var(--faint); font-size: 13px; margin: 0 0 10px; }
+    .toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    select, input[type=number] {
+      background: #100e0c; border: 1px solid var(--line); color: var(--ink);
+      border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px;
+    }
+    input[type=number] { width: 78px; }
+    input[type=checkbox] { accent-color: var(--saffron); width: 15px; height: 15px; }
+    .numbers { display: flex; gap: 26px; margin: 22px 0 8px; }
+    .numbers div { display: flex; flex-direction: column; }
+    .numbers b { font-size: 26px; color: var(--saffron); font-weight: 600; line-height: 1.2; }
+    .numbers span { color: var(--faint); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    #saved { color: var(--saffron); font-size: 13px; opacity: 0; transition: opacity 200ms; }
+    #saved.on { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Brain Protector</h1>
+    <p class="sub">YouTube Shorts → Bhagavad Gītā.</p>
+
+    <div class="numbers">
+      <div><b id="total">0</b><span>refused</span></div>
+      <div><b id="todayN">0</b><span>today</span></div>
+      <div><b id="streak">0</b><span>day streak</span></div>
+      <div><b id="passes">0</b><span>passes taken</span></div>
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="enabled"> <span class="title">Protection on</span></label>
+    </div>
+
+    <div class="field">
+      <label class="title" for="mode">Mode</label>
+      <p class="desc">Strict has no bypass at all. Gauntlet makes you wait, then transcribe the verse.</p>
+      <select id="mode">
+        <option value="strict">Strict — no way through</option>
+        <option value="gauntlet">Gauntlet — earn a timed pass</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="title" for="breatheSeconds">Breathing delay (seconds)</label>
+      <p class="desc">How long the unlock stays hidden.</p>
+      <input type="number" id="breatheSeconds" min="0" max="300">
+    </div>
+
+    <div class="field">
+      <label class="title" for="passMinutes">Pass length (minutes)</label>
+      <p class="desc">A pass expires on its own, and dies when Chrome restarts.</p>
+      <input type="number" id="passMinutes" min="1" max="120">
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="hideShelves"> <span class="title">Hide Shorts shelves everywhere</span></label>
+      <p class="desc">Removes the Shorts rows, sidebar entry and Shorts results from home, search and subscriptions.</p>
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="blockShortsFeeds"> <span class="title">Block Shorts feeds too</span></label>
+      <p class="desc">Not just /shorts/&lt;id&gt; — also the bare /shorts feed and #shorts hashtag page.</p>
+    </div>
+
+    <div class="acts" style="margin-top:20px">
+      <button id="endpass" class="ghost">End active pass now</button>
+      <button id="reset" class="ghost">Reset stats</button>
+      <span id="saved">saved</span>
+    </div>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
