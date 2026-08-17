@@ -19,6 +19,31 @@ const stats = state?.stats ?? { blockedTotal: 0, byDay: {}, installDay: null, la
 const idx = Number(params.get("v"));
 const verse = VERSES[Number.isInteger(idx) && VERSES[idx] ? idx : 0];
 
+// --- why you are here -------------------------------------------------------
+
+/* Shorts need no explanation: you asked for a Short and were refused, and the
+   verse is the whole answer. A budget block does need one — "Netflix is gone"
+   is only fair if it also says how much you spent, against what, and when it
+   comes back. */
+const reason = params.get("reason");
+
+if (reason === "netflix") {
+  const spent = Number(params.get("spent")) || 0;
+  const budget = Number(params.get("budget")) || 25;
+  const hours = Number(params.get("window")) || 48;
+  const window = hours === 24 ? "day" : hours === 48 ? "two days" : `${hours} hours`;
+  const measured = params.get("source") === "monmon"
+    ? "measured across your whole machine"
+    : "measured in this browser";
+
+  const el = $("budget");
+  el.hidden = false;
+  el.textContent =
+    `${spent} minutes of Netflix on weekdays in the last ${window}` +
+    ` — your budget is ${budget}. It refills as that time ages out.` +
+    ` (${measured}.)`;
+}
+
 $("ref").textContent = verse.ref;
 $("sa").textContent = verse.sa;
 $("tr").textContent = verse.tr;
@@ -38,10 +63,16 @@ $("leave").addEventListener("click", () => {
   chrome.runtime.sendMessage({ type: "close-tab" });
 });
 
-$("home").addEventListener("click", () => {
-  const back = params.get("home") || "https://www.youtube.com/feed/subscriptions";
-  location.replace(back);
-});
+// On a budget block there is nowhere on Netflix to send you — every other
+// surface is blocked too — so the second exit would only bounce you back here.
+if (reason === "netflix") {
+  $("home").hidden = true;
+} else {
+  $("home").addEventListener("click", () => {
+    const back = params.get("home") || "https://www.youtube.com/feed/subscriptions";
+    location.replace(back);
+  });
+}
 
 // --- gauntlet ---------------------------------------------------------------
 
@@ -87,9 +118,11 @@ if (settings.mode === "gauntlet") {
   });
 
   $("unlock").addEventListener("click", async () => {
-    const res = await chrome.runtime.sendMessage({ type: "grant-pass" });
+    const surface = reason === "netflix" ? "netflix" : "shorts";
+    const res = await chrome.runtime.sendMessage({ type: "grant-pass", surface });
     if (!res?.ok) { $("hint").textContent = "Strict mode. There is no door."; return; }
     const from = params.get("from");
-    location.replace(from || "https://www.youtube.com/");
+    location.replace(from ||
+      (surface === "netflix" ? "https://www.netflix.com/" : "https://www.youtube.com/"));
   });
 }

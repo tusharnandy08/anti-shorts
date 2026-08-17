@@ -1,14 +1,16 @@
 {
   "name": "anti-shorts",
-  "version": "1.0.0",
-  "description": "A Chrome extension that intercepts YouTube Shorts and answers with the Bhagavad Gita instead.",
+  "version": "1.1.0",
+  "description": "A Chrome extension that intercepts YouTube Shorts and answers with the Bhagavad Gita instead, and holds Netflix to a time budget.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node scripts/test-matcher.mjs",
+    "test": "npm run test:shorts && npm run test:netflix",
+    "test:shorts": "node scripts/test-matcher.mjs",
+    "test:netflix": "node scripts/test-netflix.mjs && TZ=Asia/Kolkata node scripts/test-netflix.mjs && TZ=UTC node scripts/test-netflix.mjs",
     "icons": "node scripts/make-icons.mjs",
     "zip": "cd extension && zip -r ../anti-shorts.zip . -x '.*'"
   },
-  "keywords": ["chrome-extension", "youtube-shorts", "focus", "digital-wellbeing", "bhagavad-gita"]
+  "keywords": ["chrome-extension", "youtube-shorts", "netflix", "focus", "digital-wellbeing", "bhagavad-gita", "screen-time"]
 }

@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <em>Shorts are blocked for being Shorts. Netflix is held to a budget.</em>
+</p>
+
+<p align="center">
   <img src="docs/blocked.png" width="680" alt="The interstitial: Gītā 2.67 in Devanagari, transliteration and translation, over a dark page">
 </p>
 
@@ -95,9 +99,41 @@ Click the flame icon. Everything is per-machine and stored in `chrome.storage.lo
 
 The panel also shows total refusals, refusals today, days since your last pass, and passes taken.
 
+## Netflix
+
+Shorts and Netflix are different problems, so they get different answers.
+
+A Short is never worth the swipe, so it is blocked for being a Short. An episode of television usually is — the failure is the fourth one, at midnight, on a Tuesday. Blocking Netflix outright would be a rule nobody keeps. So Netflix gets a budget instead: **25 minutes of weekday viewing per rolling 48 hours**, by default. Under it, Netflix behaves exactly as normal. Over it, you get the verse.
+
+The window rolls, which is the point. Spend the whole budget on Monday evening and Netflix is shut on Tuesday; by Wednesday evening Monday's time has aged out and the budget is back. Nothing resets at a stroke of midnight, so there is no moment where it pays to wait fifteen minutes and start again.
+
+Weekends are outside it entirely — neither counted nor blocked. That is what "weekday usage" means, and it also keeps the rule honest: a budget that governs your Saturday is one you will turn off by February.
+
+The player is blocked, and so is the grid — `/browse`, `/title/…`, search. Deciding what to watch is most of where the evening goes. You can narrow it to the player alone in settings. Account pages are never blocked, whatever the budget says: locking someone out of the page where they cancel their subscription would be a strange way to help them watch less television.
+
+Turn it on in settings; it is off until you have decided what your budget is.
+
+### Where the number comes from
+
+The extension can time Netflix itself, from the content script, while a video is genuinely playing in a visible tab. That count is honest as far as it goes, but it only ever sees this browser — Netflix in Safari, or the desktop app, is invisible to it.
+
+[**monmon**](https://github.com/tusharnandy08/monmon) is the other half. It is a local-only session monitor for macOS that samples which app is frontmost and which tab your browser is showing, and it knows when you have walked away from a playing episode. Pointed at it, the budget covers the whole machine rather than one browser.
+
+```sh
+git clone https://github.com/tusharnandy08/monmon && cd monmon
+./monmon-cli install       # collect at login
+./monmon-cli install-api   # open the local API — prints an address and a token
+```
+
+Paste the address and token into Brain Protector's settings and press **Test connection**. It stays local: monmon binds `127.0.0.1`, the token gates every request, and the extension asks it exactly one question — how many seconds of Netflix in the last 48 hours.
+
+monmon is optional and the extension degrades cleanly without it. If monmon is not configured, is unreachable, or has not recorded anything in fifteen minutes, the extension falls back to its own count and says which one it used. It never blocks *because* it could not reach monmon — a tool you cannot ask is not evidence that you are over budget.
+
 ## Privacy
 
-There is no server, no analytics, no telemetry and no network request of any kind. The extension asks for `storage`, `tabs` and `webNavigation`, and host access to `*.youtube.com` — nothing else. Your counters live in `chrome.storage.local` on this machine and are readable and erasable from the settings panel.
+There is no server, no analytics and no telemetry. The extension asks for `storage`, `tabs`, `webNavigation` and `alarms`, and host access to `*.youtube.com`, `*.netflix.com` and `127.0.0.1` — nothing else. Your counters live in `chrome.storage.local` on this machine and are readable and erasable from the settings panel.
+
+The single network request it can make is to the monmon address you type in yourself, on loopback, and only if you have configured one. Nothing leaves your machine.
 
 ## Layout
 
@@ -107,6 +143,9 @@ extension/
   src/
     background.js          service worker — URL classification, blocking, stats, passes
     content.js             document_start — SPA detection, media kill, shelf CSS
+    netflix.js             what the budget governs, and the rolling ledger
+    netflix-content.js     heartbeat while a video is really playing
+    monmon.js              client for monmon's local API
     verses.js              the fourteen verses
     settings.js            defaults, storage helpers, streak maths
     blocked.html/.css/.js  the interstitial
@@ -115,25 +154,31 @@ extension/
 scripts/
   make-icons.mjs           writes the PNG icons from scratch (node:zlib only, no deps)
   test-matcher.mjs         extracts isShortsUrl() from both files and asserts they agree
+  test-netflix.mjs         URL classification, the rolling ledger, the verdict
 ```
 
 ## Development
 
 ```sh
-npm test          # 48 assertions over real URLs, against both implementations
-npm run icons     # regenerate extension/icons/ from the flame rasteriser
+npm test              # both suites
+npm run test:shorts   # 48 assertions over real Shorts URLs, against both implementations
+npm run test:netflix  # the budget, run again under IST and UTC
+npm run icons         # regenerate extension/icons/ from the flame rasteriser
 ```
 
-After editing anything, hit reload on the extension card in `chrome://extensions`. Content-script and CSS changes also need a YouTube tab reload; service-worker changes do not.
+The Netflix suite runs three times over, in three timezones, on purpose. The ledger files time into hour-wide buckets and then asks whether each bucket was a weekday — and if those buckets are aligned to UTC hours rather than local ones, then in a timezone offset by a half hour the first hour of Monday is stamped as Sunday and silently not counted. That bug was live until the IST run caught it.
+
+After editing anything, hit reload on the extension card in `chrome://extensions`. Content-script and CSS changes also need a tab reload; service-worker changes do not.
 
 To add a verse, append to `extension/src/verses.js` — Devanagari (`sa`), IAST (`tr`), translation (`en`), and a `note` written for the person who is about to read it at 1 a.m. The gauntlet transcription target is the first line of `tr`, so keep that line a reasonable length.
 
 ## Roadmap
 
 1. **Instagram Reels and TikTok** — same interception, same interstitial; the classifier is the only new part.
-2. **Time-of-day rules** — automatic Strict mode after 22:00, since 6.16 is right about sleep.
-3. **A ledger** — log what you did instead in the ten seconds after a block, so the streak counter has something behind it.
-4. **`chrome.storage.sync`** — so a second machine cannot quietly be the loophole.
+2. **Budgets for anything** — the Netflix machinery is not Netflix-specific; a domain and a number is all it needs.
+3. **Time-of-day rules** — automatic Strict mode after 22:00, since 6.16 is right about sleep.
+4. **A ledger** — log what you did instead in the ten seconds after a block, so the streak counter has something behind it.
+5. **`chrome.storage.sync`** — so a second machine cannot quietly be the loophole.
 
 ## License
 

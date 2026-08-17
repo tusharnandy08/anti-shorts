@@ -6,7 +6,20 @@ export const DEFAULTS = {
   breatheSeconds: 15,
   passMinutes: 5,
   hideShelves: true,   // strip Shorts shelves/tabs out of home, search, subscriptions
-  blockShortsFeeds: true // also block /shorts (no id) and the shorts hashtag feed
+  blockShortsFeeds: true, // also block /shorts (no id) and the shorts hashtag feed
+
+  // --- Netflix ---
+  // Shorts are blocked outright; Netflix is blocked only once you are over
+  // budget. Watching an episode is a choice; watching six is a slope.
+  netflixEnabled: false,       // off until you have decided what your budget is
+  netflixBudgetMinutes: 25,
+  netflixWindowHours: 48,      // the budget is per rolling window, not per day
+  netflixWeekdaysOnly: true,   // weekend viewing neither counts nor is blocked
+  netflixBlockBrowse: true,    // block the grid too, not only the player
+
+  // Where monmon is listening, if you run it. Empty means "do not ask".
+  monmonUrl: "http://127.0.0.1:8788",
+  monmonToken: ""
 };
 
 export const STATS_DEFAULTS = {
@@ -15,7 +28,9 @@ export const STATS_DEFAULTS = {
   byDay: {},          // "YYYY-MM-DD" -> count
   lastVerseIndex: -1,
   installDay: null,   // "YYYY-MM-DD"
-  lastPassDay: null   // "YYYY-MM-DD" of the last time a pass was earned
+  lastPassDay: null,  // "YYYY-MM-DD" of the last time a pass was earned
+  netflixBlocked: 0,  // times the budget turned Netflix away
+  netflixBuckets: {}  // epoch-hour -> seconds watched, the local fallback ledger
 };
 
 // Days survived without buying a pass.

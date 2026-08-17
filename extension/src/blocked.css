@@ -78,6 +78,17 @@ body {
   line-height: 1.7;
 }
 
+.budget {
+  margin: 0 0 22px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--saffron);
+  background: #17120b;
+  border-radius: 0 8px 8px 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 .note {
   margin: 0 0 36px;
   color: var(--dim);

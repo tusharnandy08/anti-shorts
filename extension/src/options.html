@@ -26,12 +26,34 @@
     .numbers span { color: var(--faint); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
     #saved { color: var(--saffron); font-size: 13px; opacity: 0; transition: opacity 200ms; }
     #saved.on { opacity: 1; }
+    h2.section {
+      margin: 34px 0 4px; font-size: 15px; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--saffron); font-weight: 600;
+    }
+    h2.section .opt {
+      font-size: 11px; letter-spacing: .04em; color: var(--faint);
+      text-transform: none; font-weight: 400;
+    }
+    .sub a { color: var(--dim); }
+    .sub code, .desc code {
+      background: #17120b; border-radius: 4px; padding: 1px 5px;
+      font-size: 12px; color: var(--dim);
+    }
+    input[type=text], input[type=password] {
+      background: #100e0c; border: 1px solid var(--line); color: var(--ink);
+      border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px;
+      width: 100%; box-sizing: border-box;
+    }
+    input[type=text]:focus, input[type=password]:focus {
+      outline: none; border-color: var(--faint);
+    }
+    .hint.good { color: var(--saffron); }
   </style>
 </head>
 <body>
   <main class="wrap">
     <h1>Brain Protector</h1>
-    <p class="sub">YouTube Shorts → Bhagavad Gītā.</p>
+    <p class="sub">YouTube Shorts → Bhagavad Gītā. Netflix → a budget.</p>
 
     <div class="numbers">
       <div><b id="total">0</b><span>refused</span></div>
@@ -73,6 +95,60 @@
     <div class="field">
       <label class="toggle"><input type="checkbox" id="blockShortsFeeds"> <span class="title">Block Shorts feeds too</span></label>
       <p class="desc">Not just /shorts/&lt;id&gt; — also the bare /shorts feed and #shorts hashtag page.</p>
+    </div>
+
+    <h2 class="section">Netflix</h2>
+    <p class="sub" id="netflixStatus">Held to a budget rather than blocked outright.</p>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="netflixEnabled"> <span class="title">Hold Netflix to a budget</span></label>
+      <p class="desc">Below the budget, Netflix behaves normally. Over it, you get the verse.</p>
+    </div>
+
+    <div class="field">
+      <label class="title" for="netflixBudgetMinutes">Budget (minutes)</label>
+      <p class="desc">How much Netflix you are content to have watched.</p>
+      <input type="number" id="netflixBudgetMinutes" min="1" max="600">
+    </div>
+
+    <div class="field">
+      <label class="title" for="netflixWindowHours">Per rolling window (hours)</label>
+      <p class="desc">48 means the budget covers the last two days at every moment — spend it and it returns gradually, as that time ages out.</p>
+      <input type="number" id="netflixWindowHours" min="1" max="336">
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="netflixWeekdaysOnly"> <span class="title">Weekdays only</span></label>
+      <p class="desc">Weekend viewing is neither counted nor blocked.</p>
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="netflixBlockBrowse"> <span class="title">Block browsing too, not just playing</span></label>
+      <p class="desc">Off means you can scroll the grid over budget, but not start anything.</p>
+    </div>
+
+    <h2 class="section">monmon <span class="opt">optional</span></h2>
+    <p class="sub">
+      On its own, Brain Protector can only time what plays in this browser.
+      <a href="https://github.com/tusharnandy08/monmon" target="_blank" rel="noreferrer">monmon</a>
+      watches the whole Mac, so it also sees Netflix in other browsers and in the
+      desktop app — and it knows when you walked away from a playing episode.
+      Run <code>monmon install-api</code> and paste what it prints.
+    </p>
+
+    <div class="field">
+      <label class="title" for="monmonUrl">Address</label>
+      <input type="text" id="monmonUrl" placeholder="http://127.0.0.1:8788" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <label class="title" for="monmonToken">Token</label>
+      <p class="desc">From <code>monmon token</code>. Stored locally; sent only to the address above.</p>
+      <input type="password" id="monmonToken" placeholder="paste the token" spellcheck="false" autocomplete="off">
+      <div class="row" style="margin-top:10px">
+        <button id="testMonmon" class="ghost">Test connection</button>
+        <span class="hint" id="monmonHint"></span>
+      </div>
     </div>
 
     <div class="acts" style="margin-top:20px">

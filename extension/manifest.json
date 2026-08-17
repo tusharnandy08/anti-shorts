@@ -1,11 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Brain Protector",
-  "version": "1.0.0",
-  "description": "Intercepts YouTube Shorts and answers with the Gita instead.",
-  "permissions": ["storage", "tabs", "webNavigation"],
+  "version": "1.1.0",
+  "description": "Intercepts YouTube Shorts and answers with the Gita instead, and holds Netflix to a budget.",
+  "permissions": ["storage", "tabs", "webNavigation", "alarms"],
   "host_permissions": [
-    "*://*.youtube.com/*"
+    "*://*.youtube.com/*",
+    "*://*.netflix.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
   ],
   "background": {
     "service_worker": "src/background.js",
@@ -16,6 +19,12 @@
       "matches": ["*://*.youtube.com/*"],
       "js": ["src/content.js"],
       "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.netflix.com/*"],
+      "js": ["src/netflix-content.js"],
+      "run_at": "document_idle",
       "all_frames": false
     }
   ],
@@ -39,7 +48,7 @@
   "web_accessible_resources": [
     {
       "resources": ["src/blocked.html"],
-      "matches": ["*://*.youtube.com/*"]
+      "matches": ["*://*.youtube.com/*", "*://*.netflix.com/*"]
     }
   ]
 }
