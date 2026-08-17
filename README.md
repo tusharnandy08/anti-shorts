@@ -93,7 +93,7 @@ Each shows Devanagari, IAST transliteration, a plain-English rendering, and one 
 
 ## Settings
 
-<img src="docs/options.png" width="420" alt="Settings panel showing mode, breathing delay, pass length and shelf-hiding toggles">
+<img src="docs/options.png" width="440" alt="Settings panel in the light theme: refusal counters, protection toggle, mode, breathing delay">
 
 Click the flame icon. Everything is per-machine and stored in `chrome.storage.local`.
 
@@ -114,6 +114,10 @@ Weekends are outside it entirely — neither counted nor blocked. That is what "
 The player is blocked, and so is the grid — `/browse`, `/title/…`, search. Deciding what to watch is most of where the evening goes. You can narrow it to the player alone in settings. Account pages are never blocked, whatever the budget says: locking someone out of the page where they cancel their subscription would be a strange way to help them watch less television.
 
 Turn it on in settings; it is off until you have decided what your budget is.
+
+<img src="docs/options-netflix.png" width="440" alt="The Netflix section of settings, showing minutes watched against the budget and where the number came from">
+
+The line under the heading is the whole point of having a budget you can see: how much you have spent, how much is left, and which source said so. A budget you can only discover by hitting it is not a budget, it is an ambush.
 
 ### Where the number comes from
 
