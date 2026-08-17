@@ -1,10 +1,55 @@
+/* One palette, three states.
+
+   Light is the bare :root, so it is also the fallback if a theme never gets
+   applied. Dark arrives two ways that must not fight each other: by system
+   preference when the user has chosen "system" (no data-theme attribute), and
+   by explicit choice. The :not([data-theme="light"]) guard is what keeps a
+   deliberate Light from being overridden by a dark OS setting. */
 :root {
+  --ink: #241f1a;
+  --dim: #5f574c;
+  --faint: #8a7f70;
+  --saffron: #9c5f08;        /* accent *text* — dark enough to read on paper */
+  --saffron-fill: #d2891c;   /* accent *fills* — buttons, rules, checkboxes */
+  --saffron-hi: #e0982c;     /* fill, hovered */
+  --on-saffron: #2a1c05;     /* text sitting on a fill */
+  --bg: #f7f2e8;
+  --line: #e2d8c6;
+  --panel: #fffdf8;          /* inputs, textareas */
+  --wash: #fdf3df;           /* the budget callout, inline code */
+  --lamp: rgba(190, 124, 20, .16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #efe6d8;
+    --dim: #9a8f7f;
+    --faint: #5d564c;
+    --saffron: #e8a33d;
+    --saffron-fill: #e8a33d;
+    --saffron-hi: #f0b256;
+    --on-saffron: #241905;
+    --bg: #0b0a09;
+    --line: #241f1a;
+    --panel: #100e0c;
+    --wash: #17120b;
+    --lamp: rgba(232, 163, 61, .13);
+  }
+}
+
+:root[data-theme="dark"] {
   --ink: #efe6d8;
   --dim: #9a8f7f;
   --faint: #5d564c;
   --saffron: #e8a33d;
+  --saffron-fill: #e8a33d;
+  --saffron-hi: #f0b256;
+  --on-saffron: #241905;
   --bg: #0b0a09;
   --line: #241f1a;
+  --panel: #100e0c;
+  --wash: #17120b;
+  --lamp: rgba(232, 163, 61, .13);
 }
 
 * { box-sizing: border-box; }
@@ -39,7 +84,7 @@ body {
   position: absolute;
   inset: -180px -120px auto -120px;
   height: 320px;
-  background: radial-gradient(60% 60% at 50% 40%, rgba(232,163,61,.13), transparent 70%);
+  background: radial-gradient(60% 60% at 50% 40%, var(--lamp), transparent 70%);
   pointer-events: none;
 }
 
@@ -81,8 +126,8 @@ body {
 .budget {
   margin: 0 0 22px;
   padding: 10px 14px;
-  border-left: 2px solid var(--saffron);
-  background: #17120b;
+  border-left: 2px solid var(--saffron-fill);
+  background: var(--wash);
   border-radius: 0 8px 8px 0;
   color: var(--dim);
   font-size: 14px;
@@ -107,12 +152,12 @@ button {
 }
 
 .primary {
-  background: var(--saffron);
-  border: 1px solid var(--saffron);
-  color: #241905;
+  background: var(--saffron-fill);
+  border: 1px solid var(--saffron-fill);
+  color: var(--on-saffron);
   font-weight: 600;
 }
-.primary:hover { background: #f0b256; }
+.primary:hover { background: var(--saffron-hi); border-color: var(--saffron-hi); }
 
 .ghost {
   background: transparent;
@@ -155,7 +200,7 @@ button {
 textarea {
   width: 100%;
   padding: 12px 14px;
-  background: #100e0c;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--ink);

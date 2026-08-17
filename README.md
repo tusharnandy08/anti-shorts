@@ -99,6 +99,8 @@ Click the flame icon. Everything is per-machine and stored in `chrome.storage.lo
 
 The panel also shows total refusals, refusals today, days since your last pass, and passes taken.
 
+**Theme** — light, dark, or follow the system, covering both the settings panel and the interstitial. System is the default and stays live, so the page turns over when macOS does at dusk. The choice is mirrored into `localStorage` purely so a render-blocking script can read it synchronously and paint the first frame correctly; `chrome.storage.local` remains the source of truth.
+
 ## Netflix
 
 Shorts and Netflix are different problems, so they get different answers.
@@ -147,6 +149,8 @@ extension/
     netflix-content.js     heartbeat while a video is really playing
     monmon.js              client for monmon's local API
     verses.js              the fourteen verses
+    theme.js               light / dark / system, applied
+    theme-init.js          classic script — paints before first frame
     settings.js            defaults, storage helpers, streak maths
     blocked.html/.css/.js  the interstitial
     options.html/.js       settings + stats (also the toolbar popup)
@@ -155,6 +159,7 @@ scripts/
   make-icons.mjs           writes the PNG icons from scratch (node:zlib only, no deps)
   test-matcher.mjs         extracts isShortsUrl() from both files and asserts they agree
   test-netflix.mjs         URL classification, the rolling ledger, the verdict
+  test-theme.mjs           the three states, and that every colour is a token
 ```
 
 ## Development
@@ -163,6 +168,7 @@ scripts/
 npm test              # both suites
 npm run test:shorts   # 48 assertions over real Shorts URLs, against both implementations
 npm run test:netflix  # the budget, run again under IST and UTC
+npm run test:theme    # light/dark/system, and the palette's token parity
 npm run icons         # regenerate extension/icons/ from the flame rasteriser
 ```
 

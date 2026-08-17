@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Brain Protector</title>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="blocked.css">
   <style>
     body { align-items: flex-start; padding: 32px 24px; }
@@ -15,11 +16,11 @@
     .field .desc { color: var(--faint); font-size: 13px; margin: 0 0 10px; }
     .toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     select, input[type=number] {
-      background: #100e0c; border: 1px solid var(--line); color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line); color: var(--ink);
       border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px;
     }
     input[type=number] { width: 78px; }
-    input[type=checkbox] { accent-color: var(--saffron); width: 15px; height: 15px; }
+    input[type=checkbox] { accent-color: var(--saffron-fill); width: 15px; height: 15px; }
     .numbers { display: flex; gap: 26px; margin: 22px 0 8px; }
     .numbers div { display: flex; flex-direction: column; }
     .numbers b { font-size: 26px; color: var(--saffron); font-weight: 600; line-height: 1.2; }
@@ -36,11 +37,11 @@
     }
     .sub a { color: var(--dim); }
     .sub code, .desc code {
-      background: #17120b; border-radius: 4px; padding: 1px 5px;
+      background: var(--wash); border-radius: 4px; padding: 1px 5px;
       font-size: 12px; color: var(--dim);
     }
     input[type=text], input[type=password] {
-      background: #100e0c; border: 1px solid var(--line); color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line); color: var(--ink);
       border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px;
       width: 100%; box-sizing: border-box;
     }
@@ -149,6 +150,18 @@
         <button id="testMonmon" class="ghost">Test connection</button>
         <span class="hint" id="monmonHint"></span>
       </div>
+    </div>
+
+    <h2 class="section">Appearance</h2>
+
+    <div class="field">
+      <label class="title" for="theme">Theme</label>
+      <p class="desc">Applies to this panel and to the interstitial.</p>
+      <select id="theme">
+        <option value="system">System — follow macOS</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </div>
 
     <div class="acts" style="margin-top:20px">

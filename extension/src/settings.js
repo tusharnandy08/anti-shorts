@@ -8,6 +8,10 @@ export const DEFAULTS = {
   hideShelves: true,   // strip Shorts shelves/tabs out of home, search, subscriptions
   blockShortsFeeds: true, // also block /shorts (no id) and the shorts hashtag feed
 
+  // "system" | "light" | "dark". System means "no opinion" — the OS decides,
+  // and keeps deciding when it switches at dusk.
+  theme: "system",
+
   // --- Netflix ---
   // Shorts are blocked outright; Netflix is blocked only once you are over
   // budget. Watching an episode is a choice; watching six is a slope.

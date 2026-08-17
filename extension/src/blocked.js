@@ -1,5 +1,6 @@
 import { VERSES } from "./verses.js";
 import { streakDays, today } from "./settings.js";
+import { applyTheme } from "./theme.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -13,6 +14,15 @@ try {
 
 const settings = state?.settings ?? { mode: "gauntlet", breatheSeconds: 15, passMinutes: 5 };
 const stats = state?.stats ?? { blockedTotal: 0, byDay: {}, installDay: null, lastPassDay: null };
+
+// theme-init.js has already painted from the synchronous mirror. This is the
+// authoritative pass: it corrects a mirror that was never written (first block
+// after choosing a theme) or cleared, and rewrites it for next time.
+//
+// Only when the worker actually answered, though. The fallback settings above
+// carry no theme, and treating that silence as "system" would clear the mirror
+// and quietly demote a deliberate Dark back to following the OS.
+if (state?.settings) applyTheme(state.settings.theme);
 
 // --- verse ------------------------------------------------------------------
 

@@ -1,12 +1,13 @@
 {
   "name": "anti-shorts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A Chrome extension that intercepts YouTube Shorts and answers with the Bhagavad Gita instead, and holds Netflix to a time budget.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "npm run test:shorts && npm run test:netflix",
+    "test": "npm run test:shorts && npm run test:netflix && npm run test:theme",
+    "test:theme": "node scripts/test-theme.mjs",
     "test:shorts": "node scripts/test-matcher.mjs",
     "test:netflix": "node scripts/test-netflix.mjs && TZ=Asia/Kolkata node scripts/test-netflix.mjs && TZ=UTC node scripts/test-netflix.mjs",
     "icons": "node scripts/make-icons.mjs",

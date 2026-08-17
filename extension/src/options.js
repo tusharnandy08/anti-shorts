@@ -1,4 +1,5 @@
 import { streakDays, today, DEFAULTS, STATS_DEFAULTS } from "./settings.js";
+import { applyTheme } from "./theme.js";
 
 const $ = (id) => document.getElementById(id);
 const BOOLS = ["enabled", "hideShelves", "blockShortsFeeds",
@@ -58,6 +59,10 @@ async function load() {
   for (const k of NUMS) $(k).value = settings[k];
   for (const k of TEXTS) $(k).value = settings[k] ?? "";
   $("mode").value = settings.mode;
+  // Same care as blocked.js: only let a real answer from the worker touch the
+  // theme. Without a state we are showing DEFAULTS, and applying those would
+  // overwrite the stored choice with "system" just because the worker slept.
+  $("theme").value = state?.settings ? applyTheme(settings.theme) : settings.theme;
 
   $("total").textContent = stats.blockedTotal;
   $("todayN").textContent = stats.byDay?.[today()] || 0;
@@ -84,6 +89,13 @@ for (const k of NUMS) $(k).addEventListener("change", async (e) => {
 });
 for (const k of TEXTS) $(k).addEventListener("change", (e) => save({ [k]: e.target.value.trim() }));
 $("mode").addEventListener("change", (e) => save({ mode: e.target.value }));
+
+// Repaint before the round-trip: the setting is about how things look, so it
+// should look different the instant you pick it, not once storage agrees.
+$("theme").addEventListener("change", (e) => {
+  applyTheme(e.target.value);
+  save({ theme: e.target.value });
+});
 
 const MONMON_TROUBLE = {
   "no-url": "No address set.",

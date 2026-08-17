@@ -37,9 +37,19 @@
     curtain = document.createElement("div");
     curtain.id = "__brain_protector_curtain";
     curtain.textContent = "…";
+    /* The curtain hands off to the interstitial a moment later, and since that
+       page can now be light, a hard-dark curtain would flash. It has to be
+       drawn synchronously to cover the Short, which rules out asking the
+       worker or reading the extension's storage — a content script sees
+       YouTube's localStorage, not ours. matchMedia is the one answer available
+       on this line, and it is the right one whenever the theme is "system",
+       which is the default. */
+    const dark = !window.matchMedia
+      || window.matchMedia("(prefers-color-scheme: dark)").matches;
     Object.assign(curtain.style, {
       position: "fixed", inset: "0", zIndex: "2147483647",
-      background: "#0b0a09", color: "#8a7f72",
+      background: dark ? "#0b0a09" : "#f7f2e8",
+      color: dark ? "#8a7f72" : "#8a7f70",
       display: "flex", alignItems: "center", justifyContent: "center",
       font: "16px/1.4 ui-sans-serif, system-ui, sans-serif", letterSpacing: "0.3em"
     });
